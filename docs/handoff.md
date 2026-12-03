@@ -4,13 +4,13 @@ This file is one replaceable checkpoint for another AI agent or session. It does
 
 ## Current checkpoint
 
-- **Task/status:** Student starter ready for an instructor-assigned task; no implementation task is active.
-- **Scope:** Two independent packages, `microservices/` and `web/`; shared English documentation.
-- **Branch:** Expected `main`; verify the actual checkout before working.
-- **Changes in progress:** None carried forward from the documentation refresh.
-- **Verification:** Documentation baseline reviewed on 2026-10-09; see [CR-0001](archive/0001-documentation-baseline.md). This was a documentation-only change; no new runtime pass is claimed.
-- **Blockers:** None for the documentation baseline. Package/runtime checks and skill discovery must be established in the environment used for the next task.
-- **Next action:** Read the user's task, verify the checkout below, select paths with [codemap](codemap.md), then follow the relevant testing and skill rules.
+- **Task/status:** Diagnosed and resolved the `no such table: products` test failure; database setup checkpoint.
+- **Scope:** `microservices/` only; no source implementation change was required.
+- **Branch:** `week6-microservice`; working changes predated this task.
+- **Changes in progress:** None for this task. The SQLite database was initialized by applying existing migrations; preserve other pre-existing uncommitted paths.
+- **Verification:** From `microservices/`, `bun src/db/migrate.ts` applied migrations successfully. `bun test test/product.test.ts` passed 1 test. `bun run check` passed lint, typecheck and 20 tests across 5 files.
+- **Blockers:** The environment reports Bun `1.3.14` for `bun test`, while the package policy pins Bun `1.4.2`; stop dependency/runtime changes until the pinned runtime is available.
+- **Next action:** Run the package checks again under Bun 1.4.2 when restoring the required toolchain, then preserve or migrate database state according to the assigned feature.
 
 ## Resume
 
