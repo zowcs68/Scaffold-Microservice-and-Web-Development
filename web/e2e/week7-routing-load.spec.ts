@@ -9,7 +9,7 @@ test('loads layout and resources from the Web mock', async ({ page }) => {
   await expect(
     page.getByRole('link', { name: 'หน้าบัญชีตัวอย่าง' })
   ).toBeVisible();
-  await expect(page.getByText('USB-C Adapter')).toBeVisible();
+  await expect(page.getByText('notebook')).toBeVisible();
   await expect(page.getByRole('status')).toHaveText(
     'สถานะ UI: ยังไม่ได้เข้าสู่ระบบตัวอย่าง'
   );
