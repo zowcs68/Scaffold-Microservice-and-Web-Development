@@ -5,7 +5,7 @@
 
 ## Trusted inputs
 - productId และ quantity มาจากคำขอ (ต้องตรวจสอบก่อนใช้)
-- ชื่อสินค้าและราคาต้องอ่านจากฐานข้อมูล (`products.priceCents`)
+- ชื่อสินค้าและราคาต้องอ่านจากฐานข้อมูล (`products.priceSatang`)
 - ผู้เป็นเจ้าของมาจากข้อมูลยืนยันตัวตนที่เชื่อถือได้
 - ราคาที่ผู้ใช้ส่งมากับคำขอจะไม่ถูกนำมาใช้
 
@@ -30,7 +30,7 @@
 การสร้างคำสั่งซื้อหนึ่งครั้งบันทึกสองส่วนใน transaction เดียวกัน
 
 1. บันทึกคำสั่งซื้อ (เจ้าของ และสถานะ `pending`)
-2. บันทึกรายการสินค้า (productId, quantity, `productNameSnapshot`, `unitPriceCents`)
+2. บันทึกรายการสินค้า (productId, quantity, `productNameSnapshot`, `unitPriceSatang`)
 
 - สำเร็จทั้งสองส่วน จึง commit และคืน `created`
 - ส่วนใดส่วนหนึ่งล้มเหลว ต้อง rollback ทั้งหมด
@@ -39,7 +39,7 @@
 
 ## Price snapshot
 - `productNameSnapshot`: ชื่อสินค้าที่อ่านจากฐานข้อมูล ณ เวลาสั่งซื้อ
-- `unitPriceCents`: ราคาต่อหน่วย (หน่วยเป็น cents) จาก `products.priceCents` ณ เวลาสั่งซื้อ
+- `unitPriceSatang`: ราคาต่อหน่วย (หน่วยเป็น satang) จาก `products.priceSatang` ณ เวลาสั่งซื้อ
 - เมื่อร้านเปลี่ยนชื่อหรือราคาภายหลัง คำสั่งซื้อเดิมยังเก็บค่าตอนสั่ง
 
 ## Ownership and allowed state transitions
@@ -68,7 +68,7 @@
 | 5. จำนวนติดลบ | productId=pen-01, quantity=-1 | `invalid_input` | มีคำสั่งซื้อหรือรายการสินค้าถูกบันทึก |
 | 6. จำนวนเป็นทศนิยม | productId=pen-01, quantity=1.5 | `invalid_input` | ปัดเป็นจำนวนเต็มแล้วสร้างคำสั่งซื้อ |
 | 7. ไม่พบสินค้า | productId=ค่าที่ไม่มีใน products, quantity=2 | `product_not_found` | มีคำสั่งซื้อค้างในฐานข้อมูล |
-| 8. ผู้ใช้ส่งราคามาเอง | productId=pen-01, quantity=2, priceCents=1 (ราคาใน DB ไม่ใช่ 1) | `created` โดยใช้ราคาจาก DB | บันทึก unitPriceCents=1 |
+| 8. ผู้ใช้ส่งราคามาเอง | productId=pen-01, quantity=2, priceSatang=1 (ราคาใน DB ไม่ใช่ 1) | `created` โดยใช้ราคาจาก DB | บันทึก unitPriceSatang=1 |
 | 9. ร้านเปลี่ยนชื่อและราคา | มีคำสั่งซื้อเดิม แล้วแก้ชื่อและราคาใน products | คำสั่งซื้อเดิมมีชื่อและราคาตอนสั่ง | snapshot เปลี่ยนตามสินค้า |
 | 10. บันทึกรายการสินค้าล้มเหลว | คำขอถูกต้อง แต่จำลองให้บันทึกรายการสินค้าไม่สำเร็จ | สร้างไม่สำเร็จ และ rollback ทั้ง transaction | เหลือคำสั่งซื้อที่ไม่มีรายการสินค้า |
 | 11. คนอื่นอ่านคำสั่งซื้อ | actor=B, คำสั่งซื้อของ A | `order_not_found` | B เห็นข้อมูลคำสั่งซื้อ |
