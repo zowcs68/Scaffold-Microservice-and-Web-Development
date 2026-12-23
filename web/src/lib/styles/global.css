@@ -1,0 +1,170 @@
+/* โครงสร้างหลักของปุ่ม */
+.btn {
+  --btn-bg: #ff3e00;
+  --btn-hover: #e03500;
+  --btn-text: #ffffff;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--btn-text);
+  background-color: var(--btn-bg);
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* เอฟเฟกต์ตอนชี้ (Hover) และตอนกด (Active) */
+.btn:hover:not(:disabled) {
+  background-color: var(--btn-hover);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* โฟกัสด้วยคีย์บอร์ด (Accessibility) */
+.btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--btn-bg) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/* ปุ่มถูกปิดใช้งาน */
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* สไตล์เสริม (Variants) */
+.btn-secondary {
+  --btn-bg: #1f2937;
+  --btn-hover: #111827;
+}
+
+.btn-outline {
+  --btn-bg: transparent;
+  --btn-hover: rgba(255, 62, 0, 0.08);
+  --btn-text: #ff3e00;
+  border-color: #ff3e00;
+  box-shadow: none;
+}
+
+.btn-ghost {
+  --btn-bg: transparent;
+  --btn-hover: rgba(0, 0, 0, 0.06);
+  --btn-text: #374151;
+  box-shadow: none;
+}
+
+/* ขนาดเสริม (Sizes) */
+.btn-sm {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  border-radius: 0.45rem;
+}
+
+.btn-lg {
+  padding: 0.85rem 1.65rem;
+  font-size: 1.05rem;
+  border-radius: 0.75rem;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ----------------------------------------------------------------------------------------- */
+
+/* จัดกลุ่ม Label + Input ให้อยู่ห่างกันพอดี */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* โครงสร้างหลักของกล่อง Input */
+input {
+  --input-border: #d1d5db;
+  --input-focus: #ff3e00;
+  --input-bg: #ffffff;
+
+  width: 100%;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #111827;
+  background-color: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: 0.6rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+/* เอฟเฟกต์ตอนชี้และตอนกำลังพิมพ์ (Focus) */
+input:hover:not(:disabled) {
+  border-color: #9ca3af;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--input-focus) 18%, transparent);
+}
+
+/* สถานะปิดใช้งาน */
+input:disabled {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+/* สถานะกรอกข้อมูลผิด (Error) */
+.input-error {
+  --input-border: #ef4444;
+  --input-focus: #ef4444;
+}
+
+.form-error-text {
+  font-size: 0.82rem;
+  color: #ef4444;
+}
+
+/* ขนาดเสริม (ให้เข้าคู่กับปุ่ม .btn-sm / .btn-lg) */
+.input-sm {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  border-radius: 0.45rem;
+}
+
+.input-lg {
+  padding: 0.85rem 1.15rem;
+  font-size: 1.05rem;
+  border-radius: 0.75rem;
+}

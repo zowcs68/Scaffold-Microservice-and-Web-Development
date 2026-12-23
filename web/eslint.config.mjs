@@ -24,6 +24,11 @@ export default tseslint.config(
   {
     files: ["**/*.svelte"],
     languageOptions: {
+      globals: {
+        SubmitEvent: "readonly",
+        Response: "readonly",
+        fetch: "readonly",
+      },
       parserOptions: {
         parser: tseslint.parser,
       },
