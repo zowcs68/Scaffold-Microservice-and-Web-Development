@@ -1,0 +1,57 @@
+<script lang="ts">
+  import type { PageData } from './$types';
+
+  let { data }: { data: PageData } = $props();
+  let demoSignedIn = $state(false);
+</script>
+
+<main>
+  <h1>ทรัพยากรตัวอย่าง</h1>
+  <p style="padding-bottom: 1rem;">รายการมาจาก Web-owned mock; ไม่ได้เรียก Microservice API</p>
+
+  <div style="padding-bottom: 1rem;">
+    {#if demoSignedIn}
+      <button type="button" onclick={() => (demoSignedIn = false)}>
+        ออกจากระบบตัวอย่าง
+      </button>
+      <p role="status">สถานะ UI: เข้าระบบตัวอย่างในหน้านี้แล้ว</p>
+    {:else}
+      <button type="button" onclick={() => (demoSignedIn = true)}>
+        เข้าสู่ระบบตัวอย่าง
+      </button>
+      <p role="status">สถานะ UI: ยังไม่ได้เข้าสู่ระบบตัวอย่าง</p>
+    {/if}
+  </div>
+
+  <h2>รายการ</h2>
+  {#if data.state === 'ready'}
+    <ul>
+      {#each data.resources as resource (resource.id)}
+        <li>
+          <strong>{resource.name}</strong>
+          <span>{resource.code}</span>
+          <span>{resource.priceSatang} สตางค์</span>
+          <p style="text-align: right; display: block;">{resource.isActive ? 'พร้อมใช้งาน' : 'ปิดใช้งาน'}</p>
+          <p style="border: 1px solid black;"></p>
+        </li>
+      {/each}
+    </ul>
+  {:else if data.state === 'empty'}
+    <p>ไม่พบ resources ใน mock</p>
+  {:else}
+    <p role="alert">{data.message}</p>
+  {/if}
+
+  <p style="padding-top: 1rem;">สถานะ demo login เปลี่ยน UI เท่านั้น ไม่ได้ป้องกันข้อมูลใน API</p>
+</main>
+
+<style>
+  button {
+    padding: 0.5rem 1rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 0.25rem;
+  }
+</style>
