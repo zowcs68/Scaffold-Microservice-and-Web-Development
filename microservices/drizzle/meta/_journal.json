@@ -15,6 +15,13 @@
       "when": 1796268889028,
       "tag": "0001_opposite_sally_floyd",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798014243292,
+      "tag": "0002_late_hydra",
+      "breakpoints": true
     }
   ]
 }
