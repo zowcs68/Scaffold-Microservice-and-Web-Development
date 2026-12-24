@@ -4,9 +4,9 @@
 		MIN_QUANTITY,
 		isValidQuantity,
 		mockProducts,
-		type OrderRequest,
 		type OrderResponse
 	} from '../../lib/week8/mockCatalog';
+	import { createOrder } from '../../lib/api/week9OrdersClient';
 	import Navbar  from '../../lib/week7/compnents/Navbar.svelte';
 	type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -39,29 +39,20 @@
 		}
 
 		status = 'submitting';
-		const payload: OrderRequest = { productId, quantity };
+		const result = await createOrder({ productId, quantity });
 
-		let response: Response;
-		try {
-			response = await fetch('/api/week8/orders', {
-				method: 'POST',
-				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify(payload)
-			});
-		} catch {
+		if (result.kind === 'network-error') {
 			return fail('เชื่อมต่อไม่ได้ กรุณาตรวจสอบเครือข่ายแล้วลองใหม่');
 		}
-
-		if (response.status === 422) return fail('กรุณาตรวจสอบสินค้าและจำนวน');
-		if (response.status >= 500) return fail('เกิดข้อผิดพลาดที่เซิร์ฟเวอร์ กรุณาลองใหม่');
-		if (response.status !== 201) return fail(`ส่งคำสั่งซื้อไม่สำเร็จ (HTTP ${response.status})`);
-
-		try {
-			order = (await response.json()) as OrderResponse;
-			status = 'success';
-		} catch {
-			fail('อ่านผลตอบกลับไม่ได้ กรุณาลองใหม่');
+		if (result.kind === 'http-error') {
+			if (result.status === 422) return fail('กรุณาตรวจสอบสินค้าและจำนวน');
+			if (result.status >= 500) return fail('เกิดข้อผิดพลาดที่เซิร์ฟเวอร์ กรุณาลองใหม่');
+			if (result.status === 201) return fail('อ่านผลตอบกลับไม่ได้ กรุณาลองใหม่');
+			return fail(`ส่งคำสั่งซื้อไม่สำเร็จ (HTTP ${result.status})`);
 		}
+
+		order = result.order;
+		status = 'success';
 	}
 </script>
 
