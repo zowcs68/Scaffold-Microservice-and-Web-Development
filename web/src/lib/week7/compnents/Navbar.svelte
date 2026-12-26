@@ -5,6 +5,7 @@
     <div>
         <a href="/week7">หน้าทรัพยากร</a>
         <a href="/week7/account">หน้าบัญชีตัวอย่าง</a>
+        <a href="/week8/">สั่งซื้อ</a>
     </div>
 
 </nav>

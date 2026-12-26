@@ -9,7 +9,8 @@ export const MIN_QUANTITY = 1;
 export const MAX_QUANTITY = 99;
 
 export const mockProducts: readonly MockProduct[] = [
-	{ id: 'notebook', name: 'สมุด', unit: 'เล่ม', unitPriceSatang: 12900 }
+	{ id: 'notebook', name: 'สมุด', unit: 'เล่ม', unitPriceSatang: 12900 },
+	{ id: 'pen', name: 'ปากกา', unit: 'เล่ม', unitPriceSatang: 2500 }
 ];
 
 export function findProduct(productId: unknown): MockProduct | undefined {
